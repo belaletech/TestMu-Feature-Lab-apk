@@ -144,12 +144,12 @@ feature is cloud-only or not supported on emulators.
 - Home cards: `content-desc` = `tile_<feature id>` (they share the resource-id `feature_card`).
 - Category chips: `content-desc` = `chip_all`, `chip_basics`, `chip_media`, `chip_region`, `chip_network`, ...
 - Lists made in code: `header_<name>` (Custom Headers), `file_item_<n>` and `file_name_<n>` (Files & Media).
-- About rows: `content-desc` = `about_developer`, `about_github`, `about_repo`, `about_linkedin`.
+- About rows (developer details only): `content-desc` = `about_developer`, `about_github`, `about_linkedin`.
 
 ## Tech
 
 - Kotlin, Android Views and Material Components (the DayNight theme, so dark mode works).
 - CameraX (photo and video), AudioRecord, MediaStore, PdfRenderer, AndroidX Biometric.
 - `minSdk 24` (Android 7), `targetSdk 34`, `compileSdk 35`. `targetSdk 34` keeps the normal layout on Android 15+ (no forced edge-to-edge).
-- Package `com.belaletech.testmufeaturelab`, version 2.0.1 (code 3).
+- Package `com.belaletech.testmufeaturelab`, version 2.0.2 (code 4).
 - The language screen has translations for: fr, es, de, it, pt, hi, ar, ja, zh, ru, ko, nl, tr, id.

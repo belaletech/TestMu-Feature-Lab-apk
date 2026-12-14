@@ -19,8 +19,6 @@ class AboutActivity : BaseActivity() {
         val rows = findViewById<LinearLayout>(R.id.about_rows)
         row(rows, "about_developer", "Developer", "Belal Ahmad", null)
         row(rows, "about_github", "GitHub", "github.com/belaletech", "https://github.com/belaletech")
-        row(rows, "about_repo", "App code", "belaletech/$APP_REPO", "https://github.com/belaletech/$APP_REPO")
-        row(rows, "about_tests_repo", "Tests", "belaletech/$TESTS_REPO", "https://github.com/belaletech/$TESTS_REPO")
         row(rows, "about_linkedin", "LinkedIn", "in/belaletech", "https://linkedin.com/in/belaletech")
     }
 
@@ -34,10 +32,5 @@ class AboutActivity : BaseActivity() {
         }
         if (url != null) v.setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
         parent.addView(v)
-    }
-
-    companion object {
-        const val APP_REPO = "-TestMu-Feature-Lab-apk"                          // this app's code
-        const val TESTS_REPO = "Testmuai-appium-real-device-version-regression" // the Appium tests
     }
 }
