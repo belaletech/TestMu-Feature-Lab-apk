@@ -36,6 +36,7 @@
     <item name="btn_play_video" type="id" />
     <item name="btn_record_audio" type="id" />
     <item name="btn_record_video" type="id" />
+    <item name="btn_restart_camera" type="id" />
     <item name="btn_refresh_language" type="id" />
     <item name="btn_scan_files" type="id" />
     <item name="btn_theme_dark" type="id" />

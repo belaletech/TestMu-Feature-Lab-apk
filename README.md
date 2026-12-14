@@ -35,7 +35,7 @@ Every feature screen has the same parts:
 | `tile_gestures` | Scroll to "Item 80", swipe, long press, drag and drop | - |
 | `tile_webview` | WebView context (local HTML page) | - |
 | `tile_camera` | **Image injection:** camera preview, take a photo, see the photo and its main colour (`camera_color`) | `enableImageInjection: true` + `lambda-image-injection=<lt://MEDIA..>` |
-| `tile_video_injection` | **Video injection:** camera preview, "What does the camera see?" colour (`video_preview_color`), record 5 s, see a frame, its colour and play it | `enableVideoInjection: true` + `lambda-video-injection=<lt://..>` (MP4) |
+| `tile_video_injection` | **Video injection:** camera preview, "Restart camera" (`btn_restart_camera`), "What does the camera see?" colour (`video_preview_color`), record 5 s, see a frame, its colour and play it | `enableVideoInjection: true` + `lambda-video-injection=<lt://..>` (MP4) |
 | `tile_audio_injection` | **Audio injection:** live mic level meter, "Sound heard: Yes", pitch (`audio_frequency`, e.g. about 1000 Hz), record and play | `enableAudioInjection: true` + `lambda-audio-injection=<lt://..>`, `lambda-audio-start` / `lambda-audio-stop` (real devices only) |
 | `tile_files_media` | **Files & media:** "Newest files" names (`files_newest`), every image, video, audio and file on the device with a thumbnail; tap to open it (image, video, audio, PDF page, text) | `uploadMedia: ["lt://..", ...]` (media goes to the Gallery, other files to Download) |
 | `tile_language` | Language, country, locale tag, a translated greeting, number and date format | `language: "fr"`, `locale: "CA"` |
@@ -151,5 +151,5 @@ feature is cloud-only or not supported on emulators.
 - Kotlin, Android Views and Material Components (the DayNight theme, so dark mode works).
 - CameraX (photo and video), AudioRecord, MediaStore, PdfRenderer, AndroidX Biometric.
 - `minSdk 24` (Android 7), `targetSdk 34`, `compileSdk 35`. `targetSdk 34` keeps the normal layout on Android 15+ (no forced edge-to-edge).
-- Package `com.belaletech.testmufeaturelab`, version 2.1.0 (code 5).
+- Package `com.belaletech.testmufeaturelab`, version 2.1.1 (code 6).
 - The language screen has translations for: fr, es, de, it, pt, hi, ar, ja, zh, ru, ko, nl, tr, id.

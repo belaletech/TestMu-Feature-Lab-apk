@@ -11,8 +11,8 @@ android {
         applicationId = "com.belaletech.testmufeaturelab"
         minSdk = 24
         targetSdk = 34 // 34 keeps the classic (non edge-to-edge) layout on Android 15+
-        versionCode = 5
-        versionName = "2.1.0"
+        versionCode = 6
+        versionName = "2.1.1"
     }
 
     buildTypes {

@@ -34,6 +34,7 @@ import java.util.Locale
 class VideoInjectionActivity : BaseActivity() {
     private var videoCapture: VideoCapture<Recorder>? = null
     private var recording: Recording? = null
+    private var starts = 0
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var file: File
     private lateinit var info: android.widget.TextView
@@ -63,6 +64,10 @@ class VideoInjectionActivity : BaseActivity() {
         player = VideoView(this).apply { id = idOf("video_player"); contentDescription = "video_player"; visibility = View.GONE }
         extra.addView(player, LinearLayout.LayoutParams(-1, dp(220)).apply { topMargin = dp(8) })
 
+        button("btn_restart_camera", "Restart camera") {
+            status("Restarting camera...")
+            startCamera()
+        }
         button("btn_check_preview", "What does the camera see?") {
             val bmp = findViewById<PreviewView>(idOf("video_preview")).bitmap
             previewColor.text = if (bmp == null) "no picture yet" else ColorCheck.describe(bmp)
@@ -91,7 +96,8 @@ class VideoInjectionActivity : BaseActivity() {
                     CameraSelector.DEFAULT_BACK_CAMERA else CameraSelector.DEFAULT_FRONT_CAMERA
                 provider.unbindAll()
                 provider.bindToLifecycle(this, selector, p, videoCapture)
-                status("Camera ready", true)
+                starts++
+                status(if (starts == 1) "Camera ready" else "Camera ready (restarted $starts)", true)
             } catch (e: Exception) {
                 status("Camera error: ${e.message}", false)
             }
