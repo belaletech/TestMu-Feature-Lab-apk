@@ -64,6 +64,7 @@ class CameraActivity : BaseActivity() {
                     setImageBitmap(bmp); visibility = View.VISIBLE
                 }
                 result.text = "Photo captured: ${bmp.width}x${bmp.height}"
+                findViewById<TextView>(R.id.camera_color).text = "Main colour: " + ColorCheck.describe(bmp)
             }
             override fun onError(e: ImageCaptureException) {
                 result.text = "Capture failed: ${e.message}"

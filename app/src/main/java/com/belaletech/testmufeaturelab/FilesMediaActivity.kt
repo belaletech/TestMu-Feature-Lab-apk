@@ -38,6 +38,7 @@ class FilesMediaActivity : BaseActivity() {
                             val uri: Uri, val added: Long, val kind: String)
 
     private lateinit var list: LinearLayout
+    private lateinit var newest: TextView
     private lateinit var preview: LinearLayout
     private var player: MediaPlayer? = null
 
@@ -47,6 +48,7 @@ class FilesMediaActivity : BaseActivity() {
             "TestMu AI capability: uploadMedia (up to 10 lt:// ids). Images and videos land in the Gallery " +
                 "(Pictures, Movies, DCIM), other files in Download. Everything found is listed below. Tap one to open it.",
             "Not scanned yet")
+        newest = row("files_newest", "Newest files", "-")
         preview = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         extra.addView(preview)
@@ -132,6 +134,7 @@ class FilesMediaActivity : BaseActivity() {
 
     private fun show(items: List<Item>) {
         list.removeAllViews()
+        newest.text = items.take(8).joinToString(", ") { it.name }.ifEmpty { "none" }
         val counts = items.groupingBy { it.kind }.eachCount()
         status("Found: ${counts["image"] ?: 0} images · ${counts["video"] ?: 0} videos · " +
             "${counts["audio"] ?: 0} audio · ${counts["file"] ?: 0} files", items.isNotEmpty())

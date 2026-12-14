@@ -15,4 +15,6 @@
         android:contentDescription="btn_capture" android:text="Take photo" />
     <TextView android:id="@+id/camera_result" style="@style/AflResult" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:contentDescription="camera_result" android:text="No photo yet" />
+    <TextView android:id="@+id/camera_color" style="@style/AflResult" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:contentDescription="camera_color" android:text="Main colour: -" />
 </LinearLayout>

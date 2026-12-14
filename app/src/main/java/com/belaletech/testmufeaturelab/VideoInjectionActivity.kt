@@ -39,6 +39,8 @@ class VideoInjectionActivity : BaseActivity() {
     private lateinit var info: android.widget.TextView
     private lateinit var frame: ImageView
     private lateinit var player: VideoView
+    private lateinit var previewColor: android.widget.TextView
+    private lateinit var clipColor: android.widget.TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +50,8 @@ class VideoInjectionActivity : BaseActivity() {
             "Starting camera...")
         file = File(cacheDir, "featurelab_clip.mp4")
         info = row("video_info", "Recorded clip", "none yet")
+        previewColor = row("video_preview_color", "Camera sees", "-")
+        clipColor = row("video_color", "Clip colour", "-")
 
         val preview = PreviewView(this).apply { id = idOf("video_preview"); contentDescription = "video_preview" }
         extra.addView(preview, 0, LinearLayout.LayoutParams(-1, dp(260)).apply { topMargin = dp(12) })
@@ -59,6 +63,10 @@ class VideoInjectionActivity : BaseActivity() {
         player = VideoView(this).apply { id = idOf("video_player"); contentDescription = "video_player"; visibility = View.GONE }
         extra.addView(player, LinearLayout.LayoutParams(-1, dp(220)).apply { topMargin = dp(8) })
 
+        button("btn_check_preview", "What does the camera see?") {
+            val bmp = findViewById<PreviewView>(idOf("video_preview")).bitmap
+            previewColor.text = if (bmp == null) "no picture yet" else ColorCheck.describe(bmp)
+        }
         button("btn_record_video", "Record 5 s clip") { record() }
         button("btn_play_video", "Play recorded clip") { play() }
 
@@ -115,7 +123,10 @@ class VideoInjectionActivity : BaseActivity() {
             val ms = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0
             val w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)
             val h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
-            r.getFrameAtTime(ms * 500)?.let { frame.setImageBitmap(it); frame.visibility = View.VISIBLE }
+            r.getFrameAtTime(ms * 500)?.let {
+                frame.setImageBitmap(it); frame.visibility = View.VISIBLE
+                clipColor.text = ColorCheck.describe(it)
+            }
             val text = String.format(Locale.US, "%.1f s, %sx%s, %d KB", ms / 1000.0, w, h, file.length() / 1024)
             info.text = text
             status("Video recorded: $text", true)

@@ -32,6 +32,7 @@ class AudioInjectionActivity : BaseActivity() {
     private lateinit var peakRow: android.widget.TextView
     private lateinit var heard: android.widget.TextView
     private lateinit var clip: android.widget.TextView
+    private lateinit var pitch: android.widget.TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +47,7 @@ class AudioInjectionActivity : BaseActivity() {
         level = row("audio_level", "Level now", "-")
         peakRow = row("audio_peak", "Loudest so far", "-")
         heard = row("audio_detected", "Sound heard", "No")
+        pitch = row("audio_frequency", "Pitch", "-")
         clip = row("audio_recorded", "Recording", "none yet")
 
         button("btn_listen", "Start listening") { b ->
@@ -117,10 +119,15 @@ class AudioInjectionActivity : BaseActivity() {
         val rms = sqrt(sum / read)
         val db = if (rms > 0) 20 * log10(rms / 32767.0) else -90.0
         if (max > peak) peak = max
+        // Pitch from zero crossings (good enough for a test tone such as 1000 Hz).
+        var crossings = 0
+        for (i in 1 until read) if ((buf[i - 1] < 0) != (buf[i] < 0)) crossings++
+        val hz = crossings / 2.0 * RATE / read
         runOnUiThread {
             meter.progress = ((db + 90) / 90 * 100).toInt().coerceIn(0, 100)
             level.text = String.format(Locale.US, "%.0f dBFS", db)
             peakRow.text = peak.toString()
+            if (max > THRESHOLD) pitch.text = String.format(Locale.US, "about %.0f Hz", hz)
             if (peak > THRESHOLD) {
                 heard.text = "Yes"
                 status("Sound detected", true)
