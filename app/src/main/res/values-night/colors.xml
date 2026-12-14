@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode: only the neutral colours change; brand and category colours stay the same. -->
+<resources>
+    <color name="bg">#FF0E0F1A</color>
+    <color name="surface">#FF1A1C2C</color>
+    <color name="text_primary">#FFF3F4F6</color>
+    <color name="text_secondary">#FF9CA3AF</color>
+    <color name="divider">#FF2C2F45</color>
+    <color name="hint_bg">#FF1E1B4B</color>
+    <color name="hint_text">#FFC7D2FE</color>
+</resources>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- Optional: lets the Files & Media screen list documents in Download. Granted by the user in Settings. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FeatureLab">
+
+        <activity android:name=".SplashActivity" android:exported="true"
+            android:theme="@style/Theme.FeatureLab.NoBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".MainActivity" android:exported="false"
+            android:theme="@style/Theme.FeatureLab.NoBar" android:windowSoftInputMode="adjustPan" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".ToastActivity" android:exported="false" />
+        <activity android:name=".AlertActivity" android:exported="false" />
+        <activity android:name=".GesturesActivity" android:exported="false" />
+        <activity android:name=".WebViewActivity" android:exported="false" />
+        <activity android:name=".GeolocationActivity" android:exported="false" />
+        <activity android:name=".CameraActivity" android:exported="false" />
+        <activity android:name=".BiometricActivity" android:exported="false" />
+        <activity android:name=".NetworkActivity" android:exported="false" />
+        <activity android:name=".ClipboardActivity" android:exported="false" />
+        <activity android:name=".NotificationActivity" android:exported="false" />
+        <activity android:name=".DeviceInfoActivity" android:exported="false" />
+        <activity android:name=".VideoInjectionActivity" android:exported="false" />
+        <activity android:name=".AudioInjectionActivity" android:exported="false" />
+        <activity android:name=".FilesMediaActivity" android:exported="false" />
+        <activity android:name=".LanguageActivity" android:exported="false" />
+        <activity android:name=".TimeZoneActivity" android:exported="false" />
+        <activity android:name=".DateTimeActivity" android:exported="false" />
+        <activity android:name=".IpGeoActivity" android:exported="false" />
+        <activity android:name=".HeadersActivity" android:exported="false" />
+        <activity android:name=".SecureScreenActivity" android:exported="false" />
+        <activity android:name=".DarkModeActivity" android:exported="false" />
+        <activity android:name=".PerformanceActivity" android:exported="false" />
+
+        <!-- Exported so "am start -n com.belaletech.testmufeaturelab/.AdbActivity - -es msg hi" works from ADB. -->
+        <activity android:name=".AdbActivity" android:exported="true" android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+        <receiver android:name=".AdbReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.belaletech.testmufeaturelab.ADB_PING" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Deep link: featurelab://about -->
+        <activity android:name=".AboutActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="featurelab" android:host="about" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
